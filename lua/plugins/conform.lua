@@ -25,6 +25,10 @@ return {
       jsonc = prettier,
     },
     formatters = {
+      -- Don't delete unused imports on save (still reported as a diagnostic)
+      ruff_fix = {
+        append_args = { "--unfixable", "F401" },
+      },
       prettierd = {
         env = function(_, ctx)
           return { PRETTIERD_DEFAULT_CONFIG = prettier_config }
