@@ -1,10 +1,5 @@
 -- Global Prettier defaults, used only when a project has no config of its own.
--- Two files because prettierd can't apply `overrides` from its default config.
-local two_space_ft = { html = true, json = true, jsonc = true }
-local function prettier_config(ctx)
-  local name = two_space_ft[vim.bo[ctx.buf].filetype] and "prettierrc-2space.json" or "prettierrc.json"
-  return vim.fn.expand("~/.config/prettier/" .. name)
-end
+local prettier_config = vim.fn.expand("~/.config/prettier/prettierrc.json")
 local prettier = { "prettierd", "prettier", stop_after_first = true }
 
 return {
@@ -32,7 +27,7 @@ return {
     formatters = {
       prettierd = {
         env = function(_, ctx)
-          return { PRETTIERD_DEFAULT_CONFIG = prettier_config(ctx) }
+          return { PRETTIERD_DEFAULT_CONFIG = prettier_config }
         end,
       },
       prettier = {
@@ -51,7 +46,7 @@ return {
             "prettier.config.cjs",
             "prettier.config.mjs",
           })
-          return has_project_config and {} or { "--config", prettier_config(ctx) }
+          return has_project_config and {} or { "--config", prettier_config }
         end,
       },
     },
