@@ -34,8 +34,11 @@ return {
     vim.keymap.set({ "n", "i", "t" }, [[<C-\>]], function()
       show("float")
     end, { desc = "Terminal (float)" })
-    vim.keymap.set({ "n", "i", "t" }, [[<C-S-\>]], function()
-      show("horizontal")
-    end, { desc = "Terminal (bottom)" })
+    -- <C-S-\> needs extended keys, so it only works outside tmux; <A-\> works everywhere
+    for _, key in ipairs({ [[<C-S-\>]], [[<A-\>]] }) do
+      vim.keymap.set({ "n", "i", "t" }, key, function()
+        show("horizontal")
+      end, { desc = "Terminal (bottom)" })
+    end
   end,
 }
