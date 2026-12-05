@@ -26,6 +26,7 @@ return {
         "ts_ls",
         "emmet_language_server",
         "postgres_lsp", -- sql; needs postgres-language-server.jsonc in the project
+        "gopls",
       },
       -- stylua is installed for conform; don't also run it as a language server
       automatic_enable = { exclude = { "stylua" } },
@@ -41,6 +42,7 @@ return {
         "ruff", -- python
         "prettierd", -- js/ts/html/css/json
         "prettier", -- fallback for prettierd
+        "goimports", -- go (gofmt ships with Go itself)
       },
     },
   },

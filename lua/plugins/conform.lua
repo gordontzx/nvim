@@ -14,6 +14,10 @@ return {
         "ruff_format", -- format (replaces Black)
       },
       rust = { "rustfmt" },
+      go = {
+        "goimports", -- add missing / remove unused imports
+        "gofmt", -- standard Go formatting
+      },
       -- prettierd (daemon, fast) with plain prettier as a fallback
       javascript = prettier,
       javascriptreact = prettier,
