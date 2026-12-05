@@ -58,6 +58,13 @@ return {
         capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } },
       })
 
+      -- Use Apple's clangd so it matches the Apple clang compiler. It also searches
+      -- /usr/local/include (where bits/stdc++.h lives).
+      -- Elsewhere, fall back to Mason's clangd.
+      if vim.fn.has("mac") == 1 and vim.fn.executable("/usr/bin/clangd") == 1 then
+        vim.lsp.config("clangd", { cmd = { "/usr/bin/clangd" } })
+      end
+
       -- Show LSP document colors (e.g. CSS hex codes) as a swatch before the value
       -- instead of highlighting the text. Styles: "background" (default), "foreground", "virtual"
       vim.lsp.document_color.enable(true, nil, { style = "virtual" })
