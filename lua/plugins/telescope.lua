@@ -10,6 +10,15 @@ return {
     config = function()
       local telescope = require("telescope")
       telescope.setup({
+        pickers = {
+          -- show dotfiles, but never the .git directory
+          find_files = {
+            find_command = { "fd", "--type", "f", "--hidden", "--exclude", ".git", "--color", "never" },
+          },
+          live_grep = {
+            additional_args = { "--hidden", "--glob", "!**/.git/*" },
+          },
+        },
         extensions = {
           ["ui-select"] = { require("telescope.themes").get_dropdown({}) },
         },
