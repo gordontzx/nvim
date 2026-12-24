@@ -15,19 +15,6 @@ ls.add_snippets("cpp", {
   ),
 
   s(
-    "!lc",
-    fmt(
-      [[
-#include <bits/stdc++.h>
-using namespace std;
-
-
-  ]],
-      {}
-    )
-  ),
-
-  s(
     "!cp",
     fmt(
       [[
@@ -39,6 +26,32 @@ int main() {{
     cin.tie(nullptr);
 
     {}
+}}
+  ]],
+      { i(0) }
+    )
+  ),
+
+  s(
+    "!cpt",
+    fmt(
+      [[
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {{
+    {}
+}}
+
+int main() {{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    for (int tc = 0; tc < t; tc++) {{
+      solve();
+    }}
 }}
   ]],
       { i(0) }
