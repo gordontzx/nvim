@@ -19,6 +19,7 @@ return {
     -- One shared terminal that can be shown floating or docked at the bottom
     local Terminal = require("toggleterm.terminal").Terminal
     local term = Terminal:new({ direction = "float", hidden = true })
+    require("core.terminal").term = term -- so other keymaps can run commands in it
 
     -- Same key again: hide it. Other key while open: move it to that layout.
     local function show(direction)
